@@ -1,0 +1,9 @@
+class PermissionsPolicyMiddleware:
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        print('copy')
+        response = self.get_response(request)
+        response["Permissions-Policy"] = "clipboard-write=(self)"
+        return response
